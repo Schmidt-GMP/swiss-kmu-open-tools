@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Swiss KMU Open Tools (2026) — SIX QR-Referenz Modulo-10, Sozialversicherungen &amp; 26-Kantone Wirtepatent</title>
+  <meta name="description" content="Kostenlose Open-Source-Tools &amp; Datensätze für Schweizer KMU, Handwerker und Gastronomen (2026): SIX QR-Referenz Modulo-10 Rechner, Arbeitgeber-Sozialversicherungen und 26-Kantone Wirtepatent-Übersicht." />
+  <link rel="canonical" href="https://schmidt-gmp.github.io/swiss-kmu-open-tools/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Swiss KMU Open Tools (2026) — SIX QR-Referenz, Lohnnebenkosten &amp; Wirtepatent" />
+  <meta property="og:description" content="Interaktiver SIX QR-Referenz Modulo-10 &amp; QR-IBAN Prüfer, Schweizer Arbeitgeberbeiträge 2026 und 26-Kantone Wirtepatent-Matrix." />
+  <meta property="og:url" content="https://schmidt-gmp.github.io/swiss-kmu-open-tools/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "swiss-kmu-open-tools",
+    "description": "Open-Source CLI, JavaScript-Utilities & Datensätze (2026) für Schweizer KMU: SIX QR-Referenz Modulo-10, Arbeitgeber-Sozialversicherungsbeiträge 2026 und 26-Kantone Wirtepatent-Übersicht.",
+    "codeRepository": "https://github.com/Schmidt-GMP/swiss-kmu-open-tools",
+    "url": "https://schmidt-gmp.github.io/swiss-kmu-open-tools/",
+    "license": "https://opensource.org/licenses/MIT",
+    "programmingLanguage": "JavaScript",
+    "inLanguage": "de-CH",
+    "author": {
+      "@type": "Person",
+      "name": "Christian Schmidt",
+      "url": "https://github.com/Schmidt-GMP"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #c62828;
+      --accent-dark: #991b1b;
+      --ok-bg: #ecfdf5;
+      --ok-ink: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-ink: #92400e;
+      --err-bg: #fef2f2;
+      --err-ink: #991b1b;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 2.5rem 1.25rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    header h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      line-height: 1.2;
+    }
+    header p {
+      margin: 0 0 1.1rem;
+      color: #cbd5e1;
+      max-width: 780px;
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .nav-pills a {
+      display: inline-block;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-pills a:hover { background: var(--accent); }
+    main { padding: 2rem 0 3.5rem; }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.35rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    h3 { font-size: 1.05rem; margin-top: 1.25rem; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+    input[type="text"], input[type="search"] {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 0.65rem;
+      padding: 0.55rem 1rem;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
+    }
+    .btn-outline.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .result-box {
+      margin-top: 0.85rem;
+      padding: 0.85rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      word-break: break-word;
+    }
+    .result-ok { background: var(--ok-bg); color: var(--ok-ink); border-color: #a7f3d0; }
+    .result-err { background: var(--err-bg); color: var(--err-ink); border-color: #fecaca; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.6rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .table-wrap { overflow-x: auto; }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-yes { background: var(--err-bg); color: var(--err-ink); }
+    .badge-no { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge-cond { background: var(--warn-bg); color: var(--warn-ink); }
+    .cta-panel {
+      margin-top: 1.25rem;
+      padding: 1rem 1.15rem;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+    }
+    .cta-panel a { color: var(--accent-dark); font-weight: 600; }
+    .links-list {
+      margin: 0.5rem 0 0;
+      padding-left: 1.2rem;
+    }
+    .links-list li { margin-bottom: 0.3rem; }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    .filter-bar input[type="search"] {
+      max-width: 260px;
+      font-family: inherit;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+    footer a { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Swiss KMU Open Tools (2026)</h1>
+      <p>Kostenlose Open-Source-Hilfsmittel, JavaScript-Snippets &amp; offene Datensätze für Schweizer Vereine, KMU, Handwerksbetriebe und die Gastronomie (MIT-Lizenz).</p>
+      <nav class="nav-pills" aria-label="Schnellnavigation">
+        <a href="#qr-rechner">SIX QR-Referenz Modulo-10</a>
+        <a href="#sozialversicherungen">Arbeitgeberbeiträge 2026</a>
+        <a href="#wirtepatent">26 Kantone Wirtepatent</a>
+        <a href="https://github.com/Schmidt-GMP/swiss-kmu-open-tools">GitHub Repository</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Sektor 1: SIX QR-Referenz Modulo-10 & QR-IBAN -->
+    <section class="card" id="qr-rechner">
+      <h2>1. SIX QR-Referenz (Modulo 10 rekursiv) &amp; QR-IBAN Prüfer</h2>
+      <p>Berechnen und prüfen Sie 27-stellige <strong>QR-Referenzen (QRR)</strong> nach SIX Implementation Guidelines v2.3 Typ S direkt lokal im Browser — kein Datentransfer, 100 % clientseitig.</p>
+
+      <div class="grid-2">
+        <div>
+          <label for="qrr-input">QR-Referenz prüfen (27 Stellen) oder Basisnummer berechnen (1–26 Stellen)</label>
+          <input id="qrr-input" type="text" value="21000000000313947143000901" placeholder="z. B. 21000000000313947143000901" />
+          <button type="button" class="btn" id="qrr-btn">Prüfziffer berechnen / validieren</button>
+          <div id="qrr-result" class="result-box"></div>
+        </div>
+
+        <div>
+          <label for="iban-input">CH / LI IBAN &amp; QR-IBAN (IID 30000–31999) erkennen</label>
+          <input id="iban-input" type="text" value="CH44 3199 9123 0008 8901 2" placeholder="z. B. CH44 3199 9123 0008 8901 2" />
+          <button type="button" class="btn" id="iban-btn">IBAN prüfen</button>
+          <div id="iban-result" class="result-box"></div>
+        </div>
+      </div>
+
+      <div class="cta-panel">
+        <strong>Schlüsselfertige Vollversion für Serien-QR-Rechnungen &amp; Bankabgleich:</strong>
+        Sie möchten aus Excel-, Numbers- oder CSV-Tabellen sofort druckfertige <strong>Schweizer QR-Rechnungen (Typ S, PDF/SVG)</strong> generieren und <code>camt.054</code>-Zahlungen abgleichen? Nutzen Sie die kostenlose lokale Web-App
+        <a href="https://qrlokal.pages.dev">QR-Serie Lokal (qrlokal.pages.dev)</a>.
+        <ul class="links-list">
+          <li><a href="https://qrlokal.pages.dev/ratgeber/">Alle QR-Rechnung &amp; camt.054 Praxis-Ratgeber</a></li>
+          <li><a href="https://qrlokal.pages.dev/ratgeber/qr-iban-vs-iban-qrr-scor-referenz">QR-IBAN vs. normale IBAN: QRR, SCOR (RF) oder NON richtig wählen</a></li>
+          <li><a href="https://qrlokal.pages.dev/ratgeber/camt-054-camt-053-auswerten-excel-abgleich">camt.054 &amp; camt.053 XML auswerten und mit Excel/CSV-Rechnungen abgleichen</a></li>
+          <li><a href="https://qrlokal.pages.dev/ratgeber/postfinance-camt-054-qr-rechnung-abgleichen">PostFinance QR-Rechnung &amp; camt.054 in E-Finance abgleichen</a></li>
+          <li><a href="https://qrlokal.pages.dev/ratgeber/kmu-handwerk-einzelfirma-qr-rechnung-ohne-abo">Schweizer Einzelfirmen &amp; Handwerker: QR-Rechnungen ohne Monatsabo</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Sektor 2: Sozialversicherungen 2026 -->
+    <section class="card" id="sozialversicherungen">
+      <h2>2. Schweizer Arbeitgeber-Sozialversicherungsbeiträge 2026 (Überblick)</h2>
+      <p>Offizieller Referenzstand <strong>2026</strong> für Lohnnebenkosten- und Stundensatzkalkulationen in Schweizer Handwerks- und KMU-Betrieben (als <a href="https://github.com/Schmidt-GMP/swiss-kmu-open-tools/blob/main/data/sozialversicherungen-arbeitgeber-2026.json">JSON</a> &amp; <a href="https://github.com/Schmidt-GMP/swiss-kmu-open-tools/blob/main/data/sozialversicherungen-arbeitgeber-2026.csv">CSV</a> im Repository).</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Versicherungszweig</th>
+              <th>Arbeitgeber (AG)</th>
+              <th>Arbeitnehmer (AN)</th>
+              <th>Obergrenze / Hinweis 2026</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>AHV</strong></td><td>Alters- &amp; Hinterlassenenversicherung</td><td>4,35 %</td><td>4,35 %</td><td>Kein Plafond (gesamter AHV-Bruttolohn)</td></tr>
+            <tr><td><strong>IV</strong></td><td>Invalidenversicherung</td><td>0,70 %</td><td>0,70 %</td><td>Kein Plafond</td></tr>
+            <tr><td><strong>EO</strong></td><td>Erwerbsersatzordnung</td><td>0,25 %</td><td>0,25 %</td><td>Kein Plafond (1. Säule Total = 10,60 %, je 5,30 %)</td></tr>
+            <tr><td><strong>ALV</strong></td><td>Arbeitslosenversicherung</td><td>1,10 %</td><td>1,10 %</td><td>Plafond CHF 148'200/Jahr (kein Solidaritätsbeitrag)</td></tr>
+            <tr><td><strong>FAK</strong></td><td>Familienausgleichskasse</td><td>1,10 % – 3,50 % (Ø 1,70 %)</td><td>0,00 %*</td><td>Kantonal geregelt (*Ausnahme Kanton VS)</td></tr>
+            <tr><td><strong>AHV-VK</strong></td><td>AHV-Verwaltungskosten</td><td>0,05 % – 0,27 %</td><td>0,00 %</td><td>Ca. 1 %–5 % auf AHV/IV/EO-Beiträge</td></tr>
+            <tr><td><strong>UVG-BU</strong></td><td>Berufsunfall (SUVA / Privat)</td><td>0,15 % – 6,50 %</td><td>0,00 %</td><td>Plafond CHF 148'200/Jahr (Handwerk typ. 1,80 %–4,80 %)</td></tr>
+            <tr><td><strong>UVG-NBU</strong></td><td>Nichtberufsunfall (ab 8 h/Wo.)</td><td>0,00 % (oft 50 % GAV)</td><td>1,20 % – 3,20 %</td><td>Plafond CHF 148'200/Jahr</td></tr>
+            <tr><td><strong>BVG</strong></td><td>Pensionskasse (2. Säule)</td><td>4,00 % – 9,50 %+</td><td>4,00 % – 9,50 %+</td><td>Eintritt CHF 22'680 / Koord.-Abzug CHF 26'460; AG ≥ 50 %</td></tr>
+            <tr><td><strong>KTG</strong></td><td>Krankentaggeld (GAV)</td><td>0,60 % – 1,50 %</td><td>0,60 % – 1,50 %</td><td>Oft obligatorisch gemäss GAV &amp; L-GAV</td></tr>
+            <tr><td><strong>GAV</strong></td><td>Vollzugs- &amp; Berufsbildungsfonds</td><td>0,10 % – 0,50 %</td><td>0,10 %</td><td>Abhängig vom allgemeinverbindlichen GAV</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cta-panel">
+        <strong>Schlüsselfertige Stundensatz- &amp; Baustellen-Kalkulation für Handwerker:</strong>
+        Berechnen Sie reale produktive Jahresstunden, Gemeinkostenzuschläge, Materialaufschläge und Nachkalkulationen ohne laufendes Abo mit
+        <a href="https://werkkalk-9h3.pages.dev">WerkKalk CH (werkkalk-9h3.pages.dev)</a>.
+        <ul class="links-list">
+          <li><a href="https://werkkalk-9h3.pages.dev/ratgeber/">Alle 15 Schweizer Handwerker-Kalkulations-Ratgeber 2026</a></li>
+          <li><a href="https://werkkalk-9h3.pages.dev/ratgeber/lohnnebenkosten-arbeitgeberbeitraege-handwerk-schweiz-2026">Lohnnebenkosten &amp; Arbeitgeberbeiträge Schweiz 2026 im Handwerk</a></li>
+          <li><a href="https://werkkalk-9h3.pages.dev/ratgeber/produktive-jahresstunden-fakturiergrad-handwerk-schweiz">Produktive Jahresstunden &amp; Fakturiergrad im Schweizer Handwerk</a></li>
+          <li><a href="https://werkkalk-9h3.pages.dev/ratgeber/gemeinkostenzuschlag-fixkosten-handwerksbetrieb-schweiz">Gemeinkostenzuschlag &amp; Fixkosten im Schweizer Handwerks-KMU berechnen</a></li>
+          <li><a href="https://werkkalk-9h3.pages.dev/ratgeber/baustellen-nachkalkulation-excel-vorlage-schweiz">Baustellen-Nachkalkulation Schweiz in Excel (Soll vs. Ist in CHF)</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Sektor 3: 26 Kantone Wirtepatent -->
+    <section class="card" id="wirtepatent">
+      <h2>3. Wirtepatent-Pflicht in allen 26 Schweizer Kantonen (2026)</h2>
+      <p>Durchsuchen oder filtern Sie alle 26 Kantone nach <strong>Wirtepatent-Pflicht</strong>, gesetzlicher Grundlage und praktischen Hinweisen (Rohdaten als <a href="https://github.com/Schmidt-GMP/swiss-kmu-open-tools/blob/main/data/wirtepatent-kantone-2026.json">JSON</a> &amp; <a href="https://github.com/Schmidt-GMP/swiss-kmu-open-tools/blob/main/data/wirtepatent-kantone-2026.csv">CSV</a>).</p>
+
+      <div class="filter-bar">
+        <button type="button" class="btn btn-outline active" data-filter="ALL">Alle (26)</button>
+        <button type="button" class="btn btn-outline" data-filter="Ja">Patentpflicht (17)</button>
+        <button type="button" class="btn btn-outline" data-filter="Nein">Keine Patentpflicht (8)</button>
+        <button type="button" class="btn btn-outline" data-filter="Eignungsprüfung">Eignungsprüfung (1)</button>
+        <input id="canton-search" type="search" placeholder="Kanton suchen (z. B. Aargau, ZH)..." aria-label="Kanton suchen" />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kürzel</th>
+              <th>Kanton</th>
+              <th>Wirtepatent</th>
+              <th>Regelung &amp; Rechtsgrundlage</th>
+              <th>Praxishinweis</th>
+            </tr>
+          </thead>
+          <tbody id="canton-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="cta-panel">
+        <strong>Schlüsselfertiger Wirtepatent- &amp; L-GAV-Trainer 2026:</strong>
+        Bereiten Sie sich im Selbststudium mit kantonalen Prüfungsfragen, Lebensmittelrecht/HACCP, Alkohol-/Jugendschutzgesetz und L-GAV-Berechnungen vor mit
+        <a href="https://gastropruefung.pages.dev">GastroPrüfung CH (gastropruefung.pages.dev)</a>.
+        <ul class="links-list">
+          <li><a href="https://gastropruefung.pages.dev/ratgeber/">Wirtepatent Schweiz &amp; Gastgewerberecht Ratgeber 2026</a></li>
+          <li><a href="https://gastropruefung.pages.dev/ratgeber/wirtepatent-aargau">Wirtepatent Aargau 2026: Prüfungsfächer, Kosten &amp; Selbststudium</a></li>
+          <li><a href="https://gastropruefung.pages.dev/ratgeber/l-gav-mindestloehne-arbeitsrecht-2026">L-GAV Gastgewerbe 2026: Mindestlöhne, Arbeitszeit, 13. Lohn &amp; KTG-Fallen</a></li>
+          <li><a href="https://gastropruefung.pages.dev/ratgeber/lebensmittelrecht-haccp-temperaturen-gastronomie">Lebensmittelrecht, HACCP &amp; Temperaturen in der Schweizer Gastronomie 2026</a></li>
+          <li><a href="https://gastropruefung.pages.dev/ratgeber/alkoholgesetz-jugendschutz-tabakproduktegesetz-gastronomie">Alkoholgesetz, Jugendschutz &amp; TabPG 2026: 16/18-Jahre-Regel, Vapes &amp; Fumoirs</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Open-Source-Projekt unter <a href="https://github.com/Schmidt-GMP/swiss-kmu-open-tools/blob/main/LICENSE">MIT-Lizenz</a> ·
+      <a href="https://github.com/Schmidt-GMP/swiss-kmu-open-tools">Quellcode auf GitHub</a> ·
+      <a href="https://schmidt-gmp.github.io/swiss-kmu-open-tools/sitemap.xml">Sitemap</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const MOD10 = [0, 9, 4, 6, 8, 2, 7, 1, 3, 5];
+
+      function mod10CheckDigit(digits26) {
+        let carry = 0;
+        for (let i = 0; i < digits26.length; i += 1) {
+          carry = MOD10[(carry + (digits26.charCodeAt(i) - 48)) % 10];
+        }
+        return String((10 - carry) % 10);
+      }
+
+      function formatQrr(qrr27) {
+        return [
+          qrr27.slice(0, 2),
+          qrr27.slice(2, 7),
+          qrr27.slice(7, 12),
+          qrr27.slice(12, 17),
+          qrr27.slice(17, 22),
+          qrr27.slice(22, 27)
+        ].join(' ');
+      }
+
+      function evaluateQrr() {
+        const raw = document.getElementById('qrr-input').value.replace(/\s+/g, '');
+        const box = document.getElementById('qrr-result');
+        if (!/^\d{1,27}$/.test(raw)) {
+          box.className = 'result-box result-err';
+          box.textContent = 'Bitte geben Sie 1 bis 26 Basis-Ziffern (oder eine komplette 27-stellige QR-Referenz) ein.';
+          return;
+        }
+        if (raw.length === 27) {
+          const expected = mod10CheckDigit(raw.slice(0, 26));
+          const actual = raw.slice(26);
+          const ok = expected === actual;
+          box.className = 'result-box ' + (ok ? 'result-ok' : 'result-err');
+          box.innerHTML = ok
+            ? '<strong>Gültige 27-stellige QR-Referenz!</strong><br>Formatiert: <code>' + formatQrr(raw) + '</code> (Prüfziffer: <strong>' + actual + '</strong>)'
+            : '<strong>Ungültige Prüfziffer:</strong> Erhalten <strong>' + actual + '</strong>, erwartet nach Modulo 10 rekursiv: <strong>' + expected + '</strong>.';
+          return;
+        }
+        const padded26 = raw.padStart(26, '0');
+        const check = mod10CheckDigit(padded26);
+        const full27 = padded26 + check;
+        box.className = 'result-box result-ok';
+        box.innerHTML = '<strong>Berechnete Prüfziffer: ' + check + '</strong><br>27-stellig: <code>' + full27 + '</code><br>SIX Typ S Format: <code>' + formatQrr(full27) + '</code>';
+      }
+
+      function validMod97(iban) {
+        const rearr = iban.slice(4) + iban.slice(0, 4);
+        let rem = 0;
+        for (let i = 0; i < rearr.length; i += 1) {
+          const c = rearr.charCodeAt(i);
+          if (c >= 48 && c <= 57) rem = (rem * 10 + (c - 48)) % 97;
+          else if (c >= 65 && c <= 90) rem = (rem * 100 + (c - 55)) % 97;
+          else return false;
+        }
+        return rem === 1;
+      }
+
+      function evaluateIban() {
+        const cleaned = document.getElementById('iban-input').value.replace(/\s+/g, '').toUpperCase();
+        const box = document.getElementById('iban-result');
+        if (!/^(CH|LI)\d{2}[A-Z0-9]{17}$/.test(cleaned)) {
+          box.className = 'result-box result-err';
+          box.textContent = 'Erwartet wird eine 21-stellige Schweizer oder Liechtensteiner IBAN (CH/LI).';
+          return;
+        }
+        const ok = validMod97(cleaned);
+        const iid = cleaned.slice(4, 9);
+        const iidNum = /^\d{5}$/.test(iid) ? Number(iid) : -1;
+        const isQrIban = iidNum >= 30000 && iidNum <= 31999;
+        box.className = 'result-box ' + (ok ? 'result-ok' : 'result-err');
+        box.innerHTML = (ok ? '<strong>IBAN gültig (ISO 7064 Mod-97)</strong>' : '<strong>IBAN-Prüfziffer ungültig</strong>') +
+          '<br>Bankenclearing-IID: <code>' + iid + '</code> → Typ: <strong>' + (isQrIban ? 'QR-IBAN (IID 30000–31999)' : 'Normale IBAN') + '</strong>' +
+          '<br>Zulässiger Referenztyp: <strong>' + (isQrIban ? 'QRR (27-stellig Modulo-10)' : 'SCOR (ISO 11649 RF) oder NON') + '</strong>';
+      }
+
+      document.getElementById('qrr-btn').addEventListener('click', evaluateQrr);
+      document.getElementById('iban-btn').addEventListener('click', evaluateIban);
+      evaluateQrr();
+      evaluateIban();
+
+      const CANTONS = [
+        ['AG', 'Aargau', 'Ja', 'Fähigkeitsausweis + 6 Mt. Praxis (GGG AG)', 'Wirtepatent oder G1-Zertifikat + mind. 6 Monate Gastgewerbe-Berufserfahrung.'],
+        ['AI', 'Appenzell Innerrhoden', 'Ja', 'Fähigkeitsausweis obligatorisch (GaG AI)', 'Kantonale Prüfung oder anerkanntes G1-Zertifikat für Patent erforderlich.'],
+        ['AR', 'Appenzell Ausserrhoden', 'Nein', 'Betriebsbewilligung ohne Patentprüfung', 'Kommunale Betriebsbewilligung und Meldung beim Lebensmittelinspektorat nötig.'],
+        ['BE', 'Bern', 'Ja', 'Fähigkeitsausweis obligatorisch (GGG BE)', 'Bernischer Wirtefähigkeitsausweis für Betriebe mit Alkohol / grösserem Speisebetrieb.'],
+        ['BL', 'Basel-Landschaft', 'Ja', 'Fähigkeitsausweis obligatorisch (BL)', 'Kantonale Fachprüfung BL oder anerkanntes Wirtepatent (z. B. G1).'],
+        ['BS', 'Basel-Stadt', 'Ja', 'Fähigkeitsausweis obligatorisch (GGG BS)', 'Anerkannter Wirtefachausweis beim Justiz- und Sicherheitsdepartement (JSD).'],
+        ['FR', 'Freiburg', 'Ja', 'Fähigkeitsausweis obligatorisch (ÖGG FR)', 'Patent A–K über Amt für Gewerbepolizei mit Freiburger Fähigkeitszeugnis.'],
+        ['GE', 'Genf', 'Ja', 'Diplôme de cafetier (LRDBHD)', 'Strenge kantonale Prüfung zum Diplôme de cafetier, restaurateur et hôtelier.'],
+        ['GL', 'Glarus', 'Nein', 'Betriebsbewilligung ohne Patentprüfung', 'Gemeindebewilligung, Leumundsnachweis und Lebensmittelrecht-Meldung Pflicht.'],
+        ['GR', 'Graubünden', 'Nein', 'Gemeindebewilligung (GGG GR)', 'Kein Wirtepatent; Bewilligung erteilt die politische Standortgemeinde.'],
+        ['JU', 'Jura', 'Ja', 'Fähigkeitsausweis obligatorisch (LHR JU)', 'Kantonales Wirtepatent setzt bestandene Fachprüfung oder anerkannten Ausweis voraus.'],
+        ['LU', 'Luzern', 'Ja', 'Fähigkeitsausweis obligatorisch (GaG LU)', 'Luzerner Wirteprüfung bzw. anerkanntes G1-Zertifikat notwendig.'],
+        ['NE', 'Neuenburg', 'Nein', 'Autorisation d\'exploiter (LPCom NE)', 'Kein obligatorisches Patent; Bewilligung durch Kanton/Gemeinde und Zuverlässigkeitsprüfung.'],
+        ['NW', 'Nidwalden', 'Ja', 'Fähigkeitsausweis obligatorisch (NW)', 'Fähigkeitsausweis für Betriebsleiter zwingend; G1-Zertifikat anerkannt.'],
+        ['OW', 'Obwalden', 'Ja', 'Fähigkeitsausweis obligatorisch (OW)', 'Fähigkeitsausweis erforderlich für bewilligungspflichtige Gastgewerbebetriebe.'],
+        ['SG', 'St. Gallen', 'Ja', 'Fähigkeitsausweis obligatorisch (GWG SG)', 'Kantonale Prüfung SG oder G1-Zertifikat für Patent der Standortgemeinde.'],
+        ['SH', 'Schaffhausen', 'Eignungsprüfung', 'Eignungsprüfung statt Patent (GGG SH)', 'Kein klassisches Patent, aber Eignungsprüfung (Recht, Jugendschutz, Hygiene) bei Gewerbepolizei/Labor.'],
+        ['SO', 'Solothurn', 'Ja', 'Fähigkeitsausweis obligatorisch (SO)', 'Kantonaler Fähigkeitsausweis oder gleichwertiges anerkanntes Wirtediplom nötig.'],
+        ['SZ', 'Schwyz', 'Nein', 'Betriebsbewilligung (GGG SZ)', 'Kommunale Bewilligung, einwandfreier Leumund und Hygiene-/Bauvorschriften Pflicht.'],
+        ['TG', 'Thurgau', 'Ja', 'Fähigkeitsausweis obligatorisch (GGG TG)', 'Fähigkeitsausweis (kantonale Prüfung TG oder G1-Zertifikat) für Gastwirtschaftspatent.'],
+        ['TI', 'Tessin', 'Ja', 'Diploma di esercente (Lear TI)', 'Kantonales Diploma di capacità erforderlich; kantonales Recht bei Ausserkantonalen.'],
+        ['UR', 'Uri', 'Nein', 'Betriebsbewilligung (GGG UR)', 'Kein Wirtepatent; Gemeindebewilligung und Lebensmittelkontrolle bleiben Pflicht.'],
+        ['VD', 'Waadt', 'Ja', 'Certificat cantonal d\'aptitude (LADB)', 'Waadtländer Zertifikat oder gleichwertige Ausbildung für Lizenzen (PCC).'],
+        ['VS', 'Wallis', 'Ja', 'Fähigkeitsausweis / Examen (GBB VS)', 'Kantonale Fachprüfung oder anerkannte Ausbildung für Betriebsbewilligung.'],
+        ['ZG', 'Zug', 'Nein', 'Betriebsbewilligung (GGG ZG)', 'Kein Patent nötig; Gemeindebewilligung, Leumund und HACCP-Konzept sind Pflicht.'],
+        ['ZH', 'Zürich', 'Nein', 'Gemeindebewilligung (GGG ZH)', 'Seit 1998 kein Wirtepatent; zwingend Gemeindebewilligung, Strafregister &amp; Hygiene-Nachweis.']
+      ];
+
+      let activeFilter = 'ALL';
+      const tbody = document.getElementById('canton-tbody');
+      const searchInput = document.getElementById('canton-search');
+
+      function renderCantons() {
+        const q = searchInput.value.trim().toLowerCase();
+        const rows = CANTONS.filter(([code, name, status, reg, hint]) => {
+          const matchesFilter = activeFilter === 'ALL' || status === activeFilter;
+          const matchesText = !q || (code + ' ' + name + ' ' + reg + ' ' + hint).toLowerCase().includes(q);
+          return matchesFilter && matchesText;
+        });
+
+        tbody.innerHTML = rows.map(([code, name, status, reg, hint]) => {
+          const badgeClass = status === 'Ja' ? 'badge-yes' : (status === 'Nein' ? 'badge-no' : 'badge-cond');
+          return '<tr>' +
+            '<td><strong>' + code + '</strong></td>' +
+            '<td>' + name + '</td>' +
+            '<td><span class="badge ' + badgeClass + '">' + status + '</span></td>' +
+            '<td>' + reg + '</td>' +
+            '<td>' + hint + '</td>' +
+            '</tr>';
+        }).join('');
+      }
+
+      document.querySelectorAll('[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-filter]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.getAttribute('data-filter');
+          renderCantons();
+        });
+      });
+
+      searchInput.addEventListener('input', renderCantons);
+      renderCantons();
+    })();
+  </script>
+</body>
+</html>

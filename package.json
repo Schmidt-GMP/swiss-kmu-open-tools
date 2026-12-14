@@ -1,0 +1,29 @@
+{
+  "name": "swiss-kmu-open-tools",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "commonjs",
+  "description": "Open-Source CLI, JS-Snippets & Datensätze (2026) für Schweizer KMU, Vereine, Handwerk & Gastronomie: SIX QR-Referenz Modulo-10, Arbeitgeber-Sozialversicherungen & 26-Kantone Wirtepatent-Übersicht.",
+  "main": "src/index.js",
+  "bin": {
+    "swiss-kmu": "./bin/swiss-kmu.js"
+  },
+  "scripts": {
+    "test": "node test/run-tests.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Schmidt-GMP/swiss-kmu-open-tools.git"
+  },
+  "homepage": "https://schmidt-gmp.github.io/swiss-kmu-open-tools/",
+  "keywords": [
+    "swiss-qr-bill",
+    "camt054",
+    "schweiz",
+    "kmu",
+    "handwerk",
+    "wirtepatent",
+    "modulo-10"
+  ],
+  "author": "Christian Schmidt (Schmidt-GMP)"
+}

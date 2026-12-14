@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://schmidt-gmp.github.io/swiss-kmu-open-tools/sitemap.xml

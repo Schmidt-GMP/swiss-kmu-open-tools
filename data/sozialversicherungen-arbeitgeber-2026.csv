@@ -1,0 +1,12 @@
+code,bezeichnung,kategorie,obligatorisch,arbeitgeber_prozent_min,arbeitgeber_prozent_max,arbeitgeber_richtwert_prozent,arbeitnehmer_prozent,total_prozent,plafond_chf_jahr,plafond_hinweis
+AHV,"Alters- und Hinterlassenenversicherung (AHV)","1. Säule (Bund)",true,4.35,4.35,4.35,4.35,8.70,,"Unbegrenzt (gesamter AHV-pflichtiger Bruttolohn)"
+IV,"Invalidenversicherung (IV)","1. Säule (Bund)",true,0.70,0.70,0.70,0.70,1.40,,"Unbegrenzt (gesamter AHV-pflichtiger Bruttolohn)"
+EO,"Erwerbsersatzordnung (EO / MSE / VSE)","1. Säule (Bund)",true,0.25,0.25,0.25,0.25,0.50,,"Unbegrenzt (gesamter AHV-pflichtiger Bruttolohn)"
+ALV,"Arbeitslosenversicherung (ALV)","Arbeitslosenversicherung (Bund)",true,1.10,1.10,1.10,1.10,2.20,148200,"CHF 148'200/Jahr (CHF 12'350/Monat); Solidaritätsbeitrag über CHF 148'200 abgeschafft"
+FAK,"Familienausgleichskasse (FAK / FamZG)","Familienzulagen (Kantonal)",true,1.10,3.50,1.70,0.00,1.70,,"Kantonal geregelt (Ausnahme: im Kanton VS geringer Arbeitnehmeranteil)"
+AHV-VK,"AHV-Verwaltungskosten (Ausgleichskasse)","Verwaltungskosten",true,0.05,0.27,0.15,0.00,0.15,,"Ca. 1 %–5 % der AHV/IV/EO-Beiträge (ca. 0.05 %–0.27 % vom Bruttolohn)"
+UVG-BU,"Berufsunfallversicherung (UVG BU, SUVA/Privat)","Unfallversicherung",true,0.15,6.50,2.20,0.00,2.20,148200,"CHF 148'200/Jahr; Handwerk/Bau typ. 1.80 %–4.80 %, Büro ca. 0.15 %–0.40 %"
+UVG-NBU,"Nichtberufsunfallversicherung (UVG NBU, ab 8 Std./Woche)","Unfallversicherung",true,0.00,1.60,0.00,1.60,1.60,148200,"CHF 148'200/Jahr; gesetzlich 100 % AN (oft 50 % AG gemäss GAV/Arbeitsvertrag)"
+BVG,"Berufliche Vorsorge (Pensionskasse 2. Säule)","2. Säule",true,4.00,9.50,6.00,6.00,12.00,90720,"Eintrittsschwelle CHF 22'680/Jahr, Koordinationsabzug CHF 26'460/Jahr; AG mind. 50 %"
+KTG,"Krankentaggeldversicherung (KTG, meist GAV-pflichtig)","Krankentaggeld",false,0.60,1.50,0.85,0.85,1.70,,"In Bau-/Handwerk-GAV und L-GAV Gastgewerbe zwingend (meist hälftige Teilung)"
+GAV-FONDS,"GAV-Vollzugs- & Berufsbildungsfonds (inkl. L-GAV)","Branchenfonds / GAV",false,0.10,0.50,0.20,0.10,0.30,,"Abhängig von allgemeinverbindlichem GAV (z. B. L-GAV, Elektro, Holzbau, Maler/Gipser)"

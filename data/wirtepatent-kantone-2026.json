@@ -1,0 +1,241 @@
+{
+  "stand": "2026-01-01",
+  "anzahlKantone": 26,
+  "hinweis": "Kantonaler Vergleich zur Wirtepatent-Pflicht in der Schweiz. Auch in Kantonen ohne klassisches Wirtepatent bleiben kommunale/kantonale Betriebsbewilligungen, Lebensmittelhygiene (HACCP), Deklarationspflicht (LIV), Jugendschutz und L-GAV zwingend.",
+  "kantone": [
+    {
+      "kantonCode": "AG",
+      "kantonName": "Aargau",
+      "patentPflicht": "Ja",
+      "regelungTyp": "Fähigkeitsausweis + Berufserfahrung obligatorisch",
+      "rechtsgrundlage": "Gesetz über das Gastgewerbe und den Kleinhandel mit alkoholhaltigen Getränken (GGG AG)",
+      "behoerde": "Departement Volkswirtschaft und Inneres (DVI) / Gemeinde",
+      "praxisHinweis": "Kantonales Wirtepatent oder anerkanntes G1-Zertifikat plus mindestens 6 Monate Berufserfahrung im Gastgewerbe."
+    },
+    {
+      "kantonCode": "AI",
+      "kantonName": "Appenzell Innerrhoden",
+      "patentPflicht": "Ja",
+      "regelungTyp": "Fähigkeitsausweis obligatorisch",
+      "rechtsgrundlage": "Gastgewerbegesetz (GaG AI)",
+      "behoerde": "Ratskanzlei / Bezirksrat Appenzell",
+      "praxisHinweis": "Fähigkeitsausweis (kantonale Prüfung oder anerkanntes Schweizer Wirtepatent G1) für das Patent erforderlich."
+    },
+    {
+      "kantonCode": "AR",
+      "kantonName": "Appenzell Ausserrhoden",
+      "patentPflicht": "Nein",
+      "regelungTyp": "Betriebsbewilligung ohne Wirtepatent-Prüfung",
+      "rechtsgrundlage": "Gastgewerbegesetz (AR)",
+      "behoerde": "Standortgemeinde / Amt für Wirtschaft",
+      "praxisHinweis": "Kein Wirtepatent vorgeschrieben; für die Eröffnung sind jedoch eine gemeindliche Betriebsbewilligung sowie die Meldung beim Lebensmittelinspektorat nötig."
+    },
+    {
+      "kantonCode": "BE",
+      "kantonName": "Bern",
+      "patentPflicht": "Ja",
+      "regelungTyp": "Fähigkeitsausweis obligatorisch",
+      "rechtsgrundlage": "Gastgewerbegesetz (GGG BE)",
+      "behoerde": "Regierungsstatthalteramt / Becobern",
+      "praxisHinweis": "Für Betriebsbewilligungen mit Alkoholausschank oder grösserem Speisebetrieb ist der bernische Wirtefähigkeitsausweis bzw. anerkannte Fachausweis zwingend."
+    },
+    {
+      "kantonCode": "BL",
+      "kantonName": "Basel-Landschaft",
+      "patentPflicht": "Ja",
+      "regelungTyp": "Fähigkeitsausweis obligatorisch",
+      "rechtsgrundlage": "Gastgewerbegesetz (BL)",
+      "behoerde": "Sicherheitsdirektion / Gastgewerbebewilligungen",
+      "praxisHinweis": "Fähigkeitsausweis (kantonale Prüfung BL oder anerkanntes Wirtepatent wie G1) als Voraussetzung für die Bewilligung."
+    },
+    {
+      "kantonCode": "BS",
+      "kantonName": "Basel-Stadt",
+      "patentPflicht": "Ja",
+      "regelungTyp": "Fähigkeitsausweis obligatorisch",
+      "rechtsgrundlage": "Gesetz über das Gastgewerbe (GGG BS)",
+      "behoerde": "Justiz- und Sicherheitsdepartement (JSD) / Fachstelle Bewilligungen",
+      "praxisHinweis": "Anerkannter Wirtefachausweis (z. B. Prüfung BS oder G1-Zertifikat) für die Führung eines bewilligungspflichtigen Betriebs erforderlich."
+    },
+    {
+      "kantonCode": "FR",
+      "kantonName": "Freiburg",
+      "patentPflicht": "Ja",
+      "regelungTyp": "Fähigkeitsausweis obligatorisch",
+      "rechtsgrundlage": "Gesetz über die öffentlichen Gaststätten (ÖGG FR)",
+      "behoerde": "Amt für Gewerbepolizei (AGeP) / Oberamt",
+      "praxisHinweis": "Für die Patenterteilung (Patent A–K je nach Betriebsart) ist grundsätzlich das Freiburger Fähigkeitszeugnis erforderlich."
+    },
+    {
+      "kantonCode": "GE",
+      "kantonName": "Genf",
+      "patentPflicht": "Ja",
+      "regelungTyp": "Diplôme de cafetier obligatorisch",
+      "rechtsgrundlage": "Loi sur la restauration, le débit de boissons, l'hébergement et le divertissement (LRDBHD)",
+      "behoerde": "Service de la police du commerce et de lutte contre le travail au noir (PCTN)",
+      "praxisHinweis": "Strenge Prüfung zum «Diplôme de cafetier, restaurateur et hôtelier»; Gleichwertigkeitsprüfung bei ausserkantonalen Diplomen."
+    },
+    {
+      "kantonCode": "GL",
+      "kantonName": "Glarus",
+      "patentPflicht": "Nein",
+      "regelungTyp": "Betriebsbewilligung ohne Wirtepatent-Prüfung",
+      "rechtsgrundlage": "Gastgewerbegesetz (GL)",
+      "behoerde": "Gemeinderat / Departement Volkswirtschaft und Inneres",
+      "praxisHinweis": "Keine kantonale Wirteprüfung; Betriebsbewilligung, Leumundsnachweis und lebensmittelrechtliche Meldung sind Pflicht."
+    },
+    {
+      "kantonCode": "GR",
+      "kantonName": "Graubünden",
+      "patentPflicht": "Nein",
+      "regelungTyp": "Gemeindebewilligung ohne Wirtepatent-Prüfung",
+      "rechtsgrundlage": "Gesetz über das Gastgewerbe und den Kleinhandel mit alkoholischen Getränken (GGG GR)",
+      "behoerde": "Standortgemeinde / Amt für Lebensmittelsicherheit und Tiergesundheit",
+      "praxisHinweis": "Kein Fähigkeitsausweis nötig; zuständig für die Betriebsbewilligung ist die jeweilige politische Gemeinde."
+    },
+    {
+      "kantonCode": "JU",
+      "kantonName": "Jura",
+      "patentPflicht": "Ja",
+      "regelungTyp": "Fähigkeitsausweis obligatorisch",
+      "rechtsgrundlage": "Loi sur l'hôtellerie et la restauration (LHR JU)",
+      "behoerde": "Service de l'économie et de l'emploi (SEE)",
+      "praxisHinweis": "Kantonale Patenterteilung setzt eine bestandene Wirtefachprüfung oder einen anerkannten Fachausweis voraus."
+    },
+    {
+      "kantonCode": "LU",
+      "kantonName": "Luzern",
+      "patentPflicht": "Ja",
+      "regelungTyp": "Fähigkeitsausweis obligatorisch",
+      "rechtsgrundlage": "Gesetz über das Gastgewerbe, den Handel mit alkoholischen Getränken und die Fasnacht (GaG LU)",
+      "behoerde": "Gewerbepolizei / Gemeinde",
+      "praxisHinweis": "Wirteprüfung des Kantons Luzern bzw. anerkanntes G1-Zertifikat für gastgewerbliche Bewilligungen notwendig."
+    },
+    {
+      "kantonCode": "NE",
+      "kantonName": "Neuenburg",
+      "patentPflicht": "Nein",
+      "regelungTyp": "Bewilligung ohne Wirtepatent-Prüfung",
+      "rechtsgrundlage": "Loi sur la police du commerce (LPCom NE)",
+      "behoerde": "Service de la consommation et des affaires vétérinaires / Police du commerce",
+      "praxisHinweis": "Kein obligatorisches Wirtepatent; Autorisation d'exploiter über Kanton/Gemeinde plus Nachweis der persönlichen Zuverlässigkeit."
+    },
+    {
+      "kantonCode": "NW",
+      "kantonName": "Nidwalden",
+      "patentPflicht": "Ja",
+      "regelungTyp": "Fähigkeitsausweis obligatorisch",
+      "rechtsgrundlage": "Gesetz über das Gastgewerbe und den Handel mit alkoholischen Getränken (Gastgewerbegesetz NW)",
+      "behoerde": "Amt für Justiz / Gewerbepolizei Nidwalden",
+      "praxisHinweis": "Fähigkeitsausweis für Betriebsleiterinnen und Betriebsleiter zwingend; G1-Zertifikat wird in der Regel anerkannt."
+    },
+    {
+      "kantonCode": "OW",
+      "kantonName": "Obwalden",
+      "patentPflicht": "Ja",
+      "regelungTyp": "Fähigkeitsausweis obligatorisch",
+      "rechtsgrundlage": "Gastgewerbegesetz (OW)",
+      "behoerde": "Sicherheits- und Justizdepartement / Gewerbepolizei",
+      "praxisHinweis": "Fähigkeitsausweis erforderlich für die Führung eines bewilligungspflichtigen Gastgewerbebetriebs."
+    },
+    {
+      "kantonCode": "SG",
+      "kantonName": "St. Gallen",
+      "patentPflicht": "Ja",
+      "regelungTyp": "Fähigkeitsausweis obligatorisch",
+      "rechtsgrundlage": "Gastwirtschaftsgesetz (GWG SG)",
+      "behoerde": "Standortgemeinde / Polizeiamt",
+      "praxisHinweis": "Fähigkeitsausweis (kantonale Prüfung SG oder anerkanntes Wirtepatent G1) wird bei Erteilung des Patents durch die Gemeinde verlangt."
+    },
+    {
+      "kantonCode": "SH",
+      "kantonName": "Schaffhausen",
+      "patentPflicht": "Eignungsprüfung",
+      "regelungTyp": "Behördliche Eignungsprüfung statt klassischem Patent",
+      "rechtsgrundlage": "Gesetz über das Gastgewerbe und den Kleinhandel mit alkoholhaltigen Getränken (GGG SH)",
+      "behoerde": "Gewerbepolizei / Interkantonales Labor Schaffhausen",
+      "praxisHinweis": "Kein klassisches Wirtepatent, aber im Bewilligungsverfahren Nachweis der Eignung über eine Eignungsprüfung (Gastgewerberecht, Jugendschutz, Hygiene)."
+    },
+    {
+      "kantonCode": "SO",
+      "kantonName": "Solothurn",
+      "patentPflicht": "Ja",
+      "regelungTyp": "Fähigkeitsausweis obligatorisch",
+      "rechtsgrundlage": "Gesetz über das Gastgewerbe und den Handel mit alkoholhaltigen Getränken (Wirtschaftsgesetz SO)",
+      "behoerde": "Oberamt / Volkswirtschaftsdepartement",
+      "praxisHinweis": "Für die Betriebsbewilligung ist der kantonale Fähigkeitsausweis oder ein gleichwertiges anerkanntes Wirtediplom vorzuweisen."
+    },
+    {
+      "kantonCode": "SZ",
+      "kantonName": "Schwyz",
+      "patentPflicht": "Nein",
+      "regelungTyp": "Betriebsbewilligung ohne Wirtepatent-Prüfung",
+      "rechtsgrundlage": "Gesetz über das Gastgewerbe und den Handel mit alkoholischen Getränken (GGG SZ)",
+      "behoerde": "Standortgemeinde / Gemeinderat",
+      "praxisHinweis": "Keine Wirteprüfung; zwingend sind die kommunale Bewilligung, einwandfreier Leumund und Einhaltung von Hygiene-/Bauvorschriften."
+    },
+    {
+      "kantonCode": "TG",
+      "kantonName": "Thurgau",
+      "patentPflicht": "Ja",
+      "regelungTyp": "Fähigkeitsausweis obligatorisch",
+      "rechtsgrundlage": "Gesetz über das Gastgewerbe und den Kleinhandel mit alkoholhaltigen Getränken (GGG TG)",
+      "behoerde": "Standortgemeinde / Amt für Wirtschaft und Arbeit",
+      "praxisHinweis": "Für das Gastwirtschaftspatent ist ein Fähigkeitsausweis erforderlich (kantonale Prüfung TG oder anerkanntes G1-Zertifikat)."
+    },
+    {
+      "kantonCode": "TI",
+      "kantonName": "Tessin",
+      "patentPflicht": "Ja",
+      "regelungTyp": "Diploma di esercente obligatorisch",
+      "rechtsgrundlage": "Legge sugli esercizi alberghieri e sulla ristorazione (Lear TI)",
+      "behoerde": "Ufficio della polizia amministrativa / Sezione della popolazione",
+      "praxisHinweis": "Strenges kantonales «Diploma di capacità» (Esercenti) erforderlich; Ausserkantonale müssen ggf. kantonales Recht nachweisen."
+    },
+    {
+      "kantonCode": "UR",
+      "kantonName": "Uri",
+      "patentPflicht": "Nein",
+      "regelungTyp": "Betriebsbewilligung ohne Wirtepatent-Prüfung",
+      "rechtsgrundlage": "Gastgewerbegesetz (GGG UR)",
+      "behoerde": "Sicherheitsdirektion / Standortgemeinde",
+      "praxisHinweis": "Kein kantonaler Fähigkeitsausweis erforderlich; Betriebsbewilligung der Gemeinde und Lebensmittelkontrolle bleiben Pflicht."
+    },
+    {
+      "kantonCode": "VD",
+      "kantonName": "Waadt",
+      "patentPflicht": "Ja",
+      "regelungTyp": "Certificat cantonal d'aptitude obligatorisch",
+      "rechtsgrundlage": "Loi sur les auberges et les débits de boissons (LADB VD)",
+      "behoerde": "Police cantonale du commerce (PCC)",
+      "praxisHinweis": "Für fast alle Lizenzen (z. B. Licence de café-restaurant) ist das Waadtländer Zertifikat oder eine anerkannte Ausbildung erforderlich."
+    },
+    {
+      "kantonCode": "VS",
+      "kantonName": "Wallis",
+      "patentPflicht": "Ja",
+      "regelungTyp": "Fähigkeitsausweis / Examen obligatorisch",
+      "rechtsgrundlage": "Gesetz über die Beherbergung, die Bewirtung und den Kleinhandel mit alkoholischen Getränken (GBB VS)",
+      "behoerde": "Standortgemeinde / Dienststelle für Industrie, Handel und Arbeit (DIHA)",
+      "praxisHinweis": "Kantonale Fachprüfung oder anerkannte Fachausbildung für das Patent notwendig."
+    },
+    {
+      "kantonCode": "ZG",
+      "kantonName": "Zug",
+      "patentPflicht": "Nein",
+      "regelungTyp": "Betriebsbewilligung ohne Wirtepatent-Prüfung",
+      "rechtsgrundlage": "Gesetz über das Gastgewerbe und den Kleinhandel mit gebrannten Wassern (GGG ZG)",
+      "behoerde": "Standortgemeinde / Volkswirtschaftsdirektion",
+      "praxisHinweis": "Kein Wirtepatent nötig; kommunale Betriebsbewilligung (bei Alkoholausschank/Restaurant), Leumund und HACCP-Konzept sind Pflicht."
+    },
+    {
+      "kantonCode": "ZH",
+      "kantonName": "Zürich",
+      "patentPflicht": "Nein",
+      "regelungTyp": "Gemeindebewilligung ohne Wirtepatent-Prüfung",
+      "rechtsgrundlage": "Gastgewerbegesetz (GGG ZH)",
+      "behoerde": "Standortgemeinde (z. B. Stadt Zürich Gewerbepolizei)",
+      "praxisHinweis": "Seit 1998 kein Wirtepatent mehr; jedoch zwingend kommunale Gastgewerbebewilligung, Strafregisterauszug, Brandschutz- und Lebensmittelrecht-Nachweis."
+    }
+  ]
+}
